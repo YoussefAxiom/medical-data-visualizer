@@ -40,3 +40,27 @@ The same notebook is also on Google Colab: https://colab.research.google.com/dri
 
 - The tests in the last cell are the ones freeCodeCamp ships with the project, unmodified.
 - The data is the freeCodeCamp boilerplate data set, not personal data.
+
+## The working module and the plots
+
+`medical_data_visualizer.py` does the cleaning and draws both figures; the data is committed (`medical_examination.csv`, 70,000 rows):
+
+```bash
+pip install -r requirements.txt
+python medical_data_visualizer.py    # writes catplot.png and heatmap.png
+MPLBACKEND=Agg python -m unittest -v # the official freeCodeCamp test module, 4 tests
+```
+
+Real run: 70,000 rows read, **43,546** flagged overweight, **63,259** rows survive the blood-pressure and outlier cleaning that the heat map uses. `catplot.png` is checked by eye as well as by the tests: two panels (`cardio = 0` and `cardio = 1`), six variables on the x axis in alphabetical order, `total` on the y axis, a `value` legend.
+
+![Categorical plot](catplot.png)
+
+![Correlation heat map](heatmap.png)
+
+The official test module asserts the tick labels, the bar count and all 91 heat map values, so a change in the cleaning step shows up as a failed test rather than a plot that looks fine.
+
+## Interview question
+
+**You drop the top and bottom 2.5% of heights and weights before the heat map but keep them in the bar plot. Is that a contradiction?**
+
+No, it is two different questions. The bar plot counts categories, where an extreme value is a real person with a real cholesterol reading, so dropping it would misreport the population. A correlation coefficient, on the other hand, is not robust: one 250 cm entry drags it. The cleaning is applied only where the statistic is sensitive to outliers, and the README says which figure uses which data.
