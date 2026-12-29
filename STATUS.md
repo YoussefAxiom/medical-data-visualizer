@@ -14,5 +14,5 @@
 | --- | --- | --- |
 | Uploaded | done | this repository |
 | Explained | done | the README explains the overweight threshold, the binary recoding and why cleaning applies to one figure only |
-| Practiced | done | both figures generated from real data and verified visually and by the official tests |
-| Mastered | **not claimed** | would need a different clinical dataset cleaned and visualised without the project's checklist |
+| Practiced | **not recorded** | the rule is that this level needs Youssef to have solved an exercise himself; nothing stored here is evidence of that |
+| Mastered | **not recorded** | needs evidence beyond the level above, and the cell stays empty without it |
